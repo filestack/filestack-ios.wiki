@@ -1,8 +1,3 @@
-## Requirements
-
-- iOS 8.4+ / Mac OS X 10.9+
-
-##Installation
 ###Using CocoaPods
 [CocoaPods](http://cocoapods.org) is a dependency manager for Cocoa projects.
 
