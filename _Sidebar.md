@@ -35,7 +35,7 @@
   - [FSOilPaint](Image-Transformation#fsoilpaint)
   - [FSModulate](Image-Transformation#fsmodulate)
   - [FSPartialPixelate](Image-Transformation#fspartialpixelate)
-  - [FSPartialBlur]Image-Transformation(#fspartialblur)
+  - [FSPartialBlur](Image-Transformation#fspartialblur)
   - [FSCollage](Image-Transformation#fscollage)
   - [FSURLScreenshot](Image-Transformation#fsurlscreenshot)
   - [FSASCII](Image-Transformation#fsascii)
