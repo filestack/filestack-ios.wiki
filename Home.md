@@ -11,7 +11,6 @@
 - [x] Implement Delegate
 - [x] Filestack's Transformations Implementation
 - [x] Store Progress
-- [ ] iOS-picker's FFPickerController Reimplementation
 - [ ] Unit Test Coverage
 - [ ] Download method response serialization
 - [ ] iOS & Mac Example Apps
