@@ -61,6 +61,21 @@ NSString *url = @"https://example.com/image.png"
         }];
     }
 }];
+
+// store image
+Filestack *filestack = [[Filestack alloc] initWithApiKey:@"MYAPIKEY"];
+
+UIImage *image = ... // image you'd like to upload.
+NSData *imageData = UIImageJPEGRepresentation(image);
+
+FSStoreOptions *storeOptions = [[FSStoreOptions alloc] init];
+storeOptions.fileName = "filename.jpg";
+
+[filestack store:imageData withOptions:storeOptions progress:^(NSProgress *uploadProgress) {
+    NSLog(@"progress: %f", uploadProgress.fractionCompleted);
+} completionHandler:^(FSBlob *blob, NSError *error) {
+    NSLog(@"blob: %@", blob);
+}];
 ```
 
 #### FSBlob class:
