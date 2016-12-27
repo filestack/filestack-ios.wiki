@@ -637,6 +637,7 @@ initializers:
 > https://www.filestack.com/docs/image-transformations/url-screenshot
 
 typedef "helpers":
+```objectivec
 // FSURLScreenshotAgent
 FSURLScreenshotAgentMobile
 FSURLScreenshotAgentDesktop
@@ -644,6 +645,7 @@ FSURLScreenshotAgentDesktop
 FSURLScreenshotMode
 FSURLScreenshotModeAll
 FSURLScreenshotModeWindow
+```
 
 properties:
 ```objectivec
