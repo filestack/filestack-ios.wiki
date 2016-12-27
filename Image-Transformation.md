@@ -642,7 +642,7 @@ typedef "helpers":
 FSURLScreenshotAgentMobile
 FSURLScreenshotAgentDesktop
 
-FSURLScreenshotMode
+// FSURLScreenshotMode
 FSURLScreenshotModeAll
 FSURLScreenshotModeWindow
 ```
