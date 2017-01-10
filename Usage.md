@@ -49,7 +49,7 @@ FSBlob *blob = [[FSBlob alloc] initWithUrl:@"https://cdn.filestackcontent.com/FI
 
 // or...
 NSString *url = @"https://example.com/image.png"
-[filestack pickURL:url completionHandler:^(FSBlob *blob, NSError *error) {
+[filestack pickURL:url security:nil completionHandler:^(FSBlob *blob, NSError *error) {
     if (error) {
         NSLog(@"error: %@", error);
     } else {
