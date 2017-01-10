@@ -3,10 +3,10 @@
 ```objectivec
 - initWithApiKey:
 - initWithApiKey:delegate:
-- pickURL:completionHandler:
-- remove:completionHandler:
+- pickURL:security:completionHandler:
+- remove:security:completionHandler:
 - stat:withOptions:completionHandler:
-- download:completionHandler:
+- download:security:completionHandler:
 - storeURL:withOptions:completionHandler:
 - store:withOptions:progress:completionHandler:
 - transformURL:transformation:security:completionHandler:
