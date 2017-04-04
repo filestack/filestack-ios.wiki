@@ -10,6 +10,7 @@
 - storeURL:withOptions:completionHandler:
 - store:withOptions:progress:completionHandler:
 - transformURL:transformation:security:completionHandler:
+- upload:withOptions:withStoreOptions:onStart:onRetry:progress:completionHandler
 ```
 
 #### Delegate methods:
@@ -76,6 +77,66 @@ storeOptions.fileName = "filename.jpg";
 } completionHandler:^(FSBlob *blob, NSError *error) {
     NSLog(@"blob: %@", blob);
 }];
+
+// multipart-upload a file
+- (void)upload:(NSURL *)url withPart:(int)partNumber {
+    Filestack *filestack = [[Filestack alloc] initWithApiKey:apikey delegate:self];
+    
+    FSStoreOptions *storeOptions = [[FSStoreOptions alloc] init];
+    storeOptions.location = FSStoreLocationS3;
+    storeOptions.fileName = [url lastPathComponent];
+    
+    FSRetryOptions *retryOptions = [[FSRetryOptions alloc] init];
+    retryOptions.retries = 10;
+    retryOptions.factor = [NSNumber numberWithFloat:2.0];
+    retryOptions.minTimeout = 1;  // seconds
+    retryOptions.maxTimeout = 60; // seconds
+    
+    FSUploadOptions *uploadOptions = [[FSUploadOptions alloc] init];
+    uploadOptions.partSize = @(5 * 1024 * 1024);
+    uploadOptions.maxConcurrentUploads = @5;
+    uploadOptions.retryOptions = retryOptions;
+    
+    NSString *path = [url path];
+    NSData *data = [[NSFileManager defaultManager] contentsAtPath:path];
+    double partSize = [data length];
+    
+    // Lets store the sample url on S3 using provided store options.
+    FSMultipartUpload *mpu = [filestack upload:data
+          withOptions:uploadOptions
+     withStoreOptions:storeOptions
+              onStart:^() {
+                  [self appendTextToResultView:[NSString stringWithFormat:@"Uploaded started for: %@", storeOptions.fileName]];
+              }
+              onRetry:^(double attempt, double secs) {
+                  [self appendTextToResultView:[NSString stringWithFormat:@"Failed parts, retry attempt %f in %f",
+                                                attempt,
+                                                secs]];
+              }
+             progress:^(NSProgress *uploadProgress) {
+                 dispatch_async(dispatch_get_main_queue(), ^{
+                     double currentPartsCompletedThisPart = [partsArray[partNumber] doubleValue];
+                     double currentPartTotalComplete = partSize * uploadProgress.fractionCompleted;
+                     double partsCompletedThisPart = currentPartTotalComplete - currentPartsCompletedThisPart;            // total bytes completed for this part (32,000 or something)
+                     partsArray[partNumber] = [NSNumber numberWithDouble:currentPartTotalComplete];
+                     
+                     // Now need to calc how much to increment the bar
+                     double increment = partsCompletedThisPart / totalSize * 100.0;
+                     [_uploadProgressIndicator incrementBy: increment];
+                 });
+             }
+    completionHandler:^(NSDictionary *result, NSError *error) {
+        if (!error) {
+            [self appendTextToResultView:[NSString stringWithFormat:@"stored file: %@", result]];
+            NSLog(@"stored file: %@", result);
+        } else {
+            [self appendTextToResultView:[NSString stringWithFormat:@"upload error: %@", error]];
+            NSLog(@"upload error: %@", error);
+        }
+    }];
+    
+    [filesArray addObject:mpu];
+}
 ```
 
 #### FSBlob class:
@@ -198,3 +259,20 @@ A simple class to store your security policy and signature. **FSSecurity** insta
 [Read more about security and how to generate policies and signatures](https://www.filestack.com/docs/security)
 
 ```- initWithPolicy:signature:```
+
+#### FSRetryOptions class
+```
+FSRetryOptions *retryOptions = [[FSRetryOptions alloc] init];
+retryOptions.retries = 10; // Max number of retries
+retryOptions.factor = [NSNumber numberWithFloat:2.0]; // exponential back-off factor
+retryOptions.minTimeout = 1;  // seconds
+retryOptions.maxTimeout = 60; // seconds
+```
+
+#### FSUploadOptions class
+```
+FSUploadOptions *uploadOptions = [[FSUploadOptions alloc] init];
+uploadOptions.partSize = @(5 * 1024 * 1024); // part size in bytes
+uploadOptions.maxConcurrentUploads = @5; // max allowed concurrent uploads
+uploadOptions.retryOptions = retryOptions;
+```
