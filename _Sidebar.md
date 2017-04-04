@@ -11,6 +11,8 @@
   - [FSStatOptions](https://github.com/filestack/filestack-ios/wiki/Usage#fsstatoptions-class)
   - [FSStoreOptions](https://github.com/filestack/filestack-ios/wiki/Usage#fsstoreoptions-class)
   - [FSSecurity](https://github.com/filestack/filestack-ios/wiki/Usage#fssecurity-class)
+  - [FSRetryOptions](https://github.com/filestack/filestack-ios/wiki/Usage#fsretryoptions-class)
+  - [FSUploadOptions](https://github.com/filestack/filestack-ios/wiki/Usage#fsuploadoptions-class)
 - [Image Transformation](https://github.com/filestack/filestack-ios/wiki/Image-Transformation)
   - [FSTransformation](https://github.com/filestack/filestack-ios/wiki/Image-Transformation#fstransformation)
     - [Debug](https://github.com/filestack/filestack-ios/wiki/Image-Transformation#debug-mode)
