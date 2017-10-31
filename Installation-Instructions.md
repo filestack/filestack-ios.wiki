@@ -35,7 +35,7 @@ To integrate Filestack into your Xcode project using Carthage, specify it in you
 
 `github "filestack/filestack-ios" ~> 0.5-pre`
 
-Run `carthage update` to build the framework and drag the built `Filestack.framework` into your Xcode project. Additionally, add `Alamofire.framework`, `Arcane.framework` and `FilestackSDK.framework` to the embedded frameworks build phase of your app's target.
+Run `carthage update` to build the framework and drag the built `Filestack.framework` into your Xcode project. Additionally, add `Filestack.framework`, `FilestackSDK.framework`, `Alamofire.framework`, and `Arcane.framework` to the embedded frameworks build phase of your app's target.
 
 ### Manually
 
