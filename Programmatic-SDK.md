@@ -56,7 +56,7 @@ let presentingViewController = self
 let sourceType: UIImagePickerControllerSourceType = .camera
 
 let uploadRequest = filestack.uploadFromImagePicker(viewController: presentingViewController, sourceType: sourceType, uploadProgress: { (progress) in
-	 // Here you may update the UI to reflect the upload progress.
+    // Here you may update the UI to reflect the upload progress.
     print("progress = \(String(describing: progress))")
 }) { (response) in
     // Try to obtain Filestack handle
