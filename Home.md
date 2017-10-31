@@ -1,17 +1,6 @@
-## Filestack for iOS/OSX and FSPicker wiki
+Table of Contents:
 
-#### TODO
+1. [Installation Instructions](https://github.com/filestack/filestack-ios/wiki/Installation-Instructions)
+2. [Usage Instructions](https://github.com/filestack/filestack-ios/wiki/Usage-Instructions)
 
-- [x] pickURL
-- [x] Store
-- [x] StoreURL
-- [x] Stat
-- [x] Remove
-- [x] Download
-- [x] Implement Delegate
-- [x] Filestack's Transformations Implementation
-- [x] Store Progress
-- [ ] Unit Test Coverage
-- [ ] Download method response serialization
-- [ ] iOS & Mac Example Apps
-- [ ] Complete Documentation
+You may also be interested in our [API Reference](https://filestack.github.io/filestack-ios/) documents.
