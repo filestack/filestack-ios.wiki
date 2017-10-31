@@ -145,3 +145,7 @@ filestack.store(provider: provider, path: path, storeOptions: storeOptions) { (r
 ```
 
 Please make sure to authenticate against the cloud provider first by using the `folderList` function before calling `store`.
+
+### Notes
+
+- Some of the functions above support additional optional parameters, consult the [API Reference](https://filestack.github.io/filestack-ios/Classes/Filestack.html) for more details.
