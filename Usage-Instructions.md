@@ -1,1 +1,0 @@
-- [Programmatic SDK](https://github.com/filestack/filestack-ios/wiki/Programmatic-SDK)
